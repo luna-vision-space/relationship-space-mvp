@@ -52,7 +52,7 @@ function home(){
  section(tr('На свидании','Date night'))+
  '<button class="card clickcard deck-preview" data-go="connection"><div class="front"><span class="pill">'+tr('36 вопросов','36 questions')+'</span><h3>'+tr('Карты для двоих','Conversation cards')+'</h3><p>'+tr('Тапните вдвоём. Откройте случайную карту.','Tap together. Reveal a random card.')+'</p></div><div class="mini-deck" aria-hidden="true">✦</div></button>'+
  section(tr('Ваши связи','Your connections'),link('partners',tr('Все','All'),'btn small ghost'))+
- (s?partnerRow(s):emptySpace())+
+ (s?partnerRow(s):emptySpace())+(!auth&&!s?'<div style="margin-top:10px">'+act('sample',tr('Посмотреть пример пары','Explore an example couple'),'btn block alt')+'</div>':'')+
  '<div class="grid2" style="margin-top:14px"><button class="card clickcard lav" data-go="astro"><div class="glyph">✦</div><h3>Astro Lab</h3><div class="muted">'+tr('Натальная карта и синастрия','Natal chart & synastry')+'</div></button><button class="card clickcard" data-go="journal"><div class="glyph">▤</div><h3>'+tr('Наш дневник','Our journal')+'</h3><div class="muted">'+tr('Только совместные записи','Only shared memories')+'</div></button></div>';
 }
 function partnerRow(s){return '<button class="partnerrow" data-action="open-space" data-id="'+h(s.id)+'"><span class="avatar">'+h(partnerName(s).slice(0,1).toUpperCase())+'</span><div class="grow"><strong>'+h(partnerName(s))+'</strong><div class="muted">'+count(other(s))+' / '+total+' '+tr('ответов партнёра','partner answers')+'</div></div>'+badge(s.joined?tr('Вместе','Joined'):tr('Знакомство','Getting to know'),'neutral')+'</button>'}
@@ -177,6 +177,7 @@ async function action(a,b){
  const s=space();
  switch(a){
  case'language':lang=lang==='ru'?'en':'ru';localStorage.setItem('rs-lang',lang);render();return;
+ case'sample':{if(auth)return;const a={name:tr('Алекс · пример','Alex · sample'),birth:'1994-10-15',time:'10:00',tz:0,answers:{goal:{choice:0},kids:{choice:1},place:{choice:0},priority:{choice:3},contact:{choice:0},conflict:{choice:1},space:{choice:1},pets:{choice:0}}};const b={name:tr('Морган · пример','Morgan · sample'),birth:'1996-04-10',time:'09:00',tz:0,answers:{goal:{choice:0},kids:{choice:0},place:{choice:1},priority:{choice:3},contact:{choice:0},conflict:{choice:0},space:{choice:1},pets:{choice:1}}};if(!demo.profile.name&&!count(demo.profile))demo.profile=a;const exemplar={id:'fictional-example',label:tr('Морган · вымышленный пример','Morgan · fictional example'),owner:a,partner:b,draft:{},role:'owner',journal:[{id:'sample-entry',date:'2026-01-01T12:00:00Z',text:tr('Первый совместный разговор о том, что для нас значит забота.','Our first conversation about what care means to each of us.'),author:'owner'}],joined:true};if(!demo.spaces.find(x=>x.id===exemplar.id))demo.spaces.unshift(exemplar);selected=exemplar.id;saveDemo();go('compat');return;}
  case'open-space':selected=b.dataset.id;tab='summary';inviteLink='';go('partners');return;
  case'set-tab':tab=b.dataset.tab;page='partners';render();return;
  case'module':group=Number(b.dataset.index);mode=b.dataset.mode;go('questions');return;
