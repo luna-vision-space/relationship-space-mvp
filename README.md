@@ -27,3 +27,8 @@ Import this repository in Vercel. Framework preset: Other (config builds/tests a
 4. Run integration/privacy checks: each participant sees only their own profile and shared space; owner draft never returned to partner; revoked/expired invite cannot submit; only participant can append journal; leaving withdraws partner responses and journal; manual deletion removes associated invite records. Review security and privacy terms before accepting real user data.
 
 Cloud database/project and AI credentials must be provisioned separately; code has not been integration-tested against a live Supabase or LLM project. Deployment without credentials operates as explicitly marked demo. The current JS prototype provides a lightweight Vercel-native frontend + serverless API without a framework; Next.js may be added in a future refactor.
+
+### Lavender redesign preview
+The mobile UI is inspired by the approved original sculptural concept. Four primary navigation items, private connection list and a separate pair detail screen. The generated illustration contains no personal data.
+
+For a new Supabase project, run both migration files in order: `supabase/001_init.sql` and `supabase/002_relationship_stage.sql`. Existing deployments should apply the second migration only once. Relationship mode requires both authenticated space members to independently confirm. Leaving a space resets both confirmations. Local demo permits simulation only for the fictional example; it is not a real partner's consent. The cloud remains disabled until configured.
