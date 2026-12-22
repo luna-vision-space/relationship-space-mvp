@@ -1,0 +1,1 @@
+module.exports=(req,res)=>{res.setHeader('Cache-Control','no-store');res.status(200).json({url:process.env.SUPABASE_URL||null,key:process.env.SUPABASE_PUBLISHABLE_KEY||null,ai:!!(process.env.OPENAI_API_KEY&&process.env.OPENAI_MODEL)});};
